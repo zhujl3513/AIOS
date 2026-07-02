@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ROBO_RL_001",
+    "title": "RSL-RL: A Learning Library for Robotics Research (ETH Zurich / NVIDIA)",  
+    "authors": ["Clemens Schwarke", "Mayank Mittal", "Nikita Rudin", "David Hoeller", "Marco Hutter"],
+    "affiliation": "ETH Zurich / NVIDIA / Flexion Robotics",
+    "arxiv": "2509.10771v1",
+    "year": 2025,  
+    "discipline": "CONTROL.rl_robotics",
+    "summary": "Open-source RL library tailored for robotics: minimalistic design with PPO + DAgger BC, GPU-only training pipeline, symmetry augmentation, curiosity-driven exploration.",
+    "key_findings": [
+      "Minimalist architecture: Runners/Algorithms/Networks extensible independently",  
+      "GPU-optimized: high-throughput batched training with multi-GPU/multi-node support",
+      "Robotics-specific features: symmetry augmentation, curriculum learning"
+    ],  
+    "ai_os_relevance": "RL framework design patterns for our NeuroSec policy training engine.",
+    "tags": ["RSL_RL", "PPO_robotics", "GPU_training", "symmetry_augmentation"]
+  },
+  {
+    "id": "ROBO_RL_002",  
+    "title": "Taxonomy and Trends in Reinforcement Learning for Robotics and Control Systems: A Structured Review",
+    "authors": ["Kumater Ter", "Ore-Ofe Ajayi", "Daniel Udekwe"],
+    "affiliation": "Air Force Institute of Technology / FAMU-FSU College of Engineering",  
+    "arxiv": "2510.21758v4",
+    "year": 2026,
+    "discipline": "CONTROL.rl_taxonomy",  
+    "summary": "Comprehensive review covering MDPs, actor-critic methods (DDPG/TD3/PPO/SAC), deployment challenges: sample inefficiency, sim-to-real gap, safety/stability.",
+    "key_findings": [
+      "Taxonomy across locomotion/manipulation/navigation/multi-agent coordination",  
+      "Modern DRL techniques for high-dimensional continuous control tasks",
+      "Five key challenges: sample efficiency, safety, sim-to-real, sparse rewards, real-time execution"
+    ],
+    "ai_os_relevance": "RL taxonomy and deployment patterns for our AI OS agent training pipeline.",
+    "tags": ["DRL_taxonomy", "actor_critic", "sim_to_real", "continuous_control"]  
+  },
+  {
+    "id": "ROBO_RL_003",
+    "title": "Coordinated Humanoid Robot Locomotion with Symmetry Equivariant RL Policy (SE-Policy)",
+    "authors": ["Buqing Nie", "Yang Zhang", "Rongjun Jin", "Zhanxiang Cao", "Xiaokang Yang", "Yue Gao"],  
+    "affiliation": "[Multiple Chinese institutions]",
+    "arxiv": "2508.01247v2", 
+    "year": 2025,
+    "discipline": "CONTROL.equivariant_rl",  
+    "summary": "SE-Policy embeds strict symmetry equivariance in actor + symmetry invariance in critic. 40% improvement over SOTA on Unitree G1 humanoid robot.",
+    "key_findings": [
+      "Actor: equivariant to symmetric observations (left/right joint symmetry)",  
+      "Critic: invariant under symmetric transformations",
+      "Temporal and spatial coordination without additional hyperparameters"
+    ],
+    "ai_os_relevance": "Symmetry-equivariant policies for structured state spaces in our AI OS.",
+    "tags": ["SE_Policy", "symmetry_equivariance", "humanoid_locomotion", "Unitree_G1"]  
+  },
+  {
+    "id": "ROBO_RL_004", 
+    "title": "Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes",
+    "authors": ["[Survey authors]"],
+    "arxiv": "2408.03539v1",  
+    "year": 2024,
+    "discipline": "CONTROL.rl_survey", 
+    "summary": "Taxonomy of RL competencies: locomotion/manipulation/navigation/mobile manipulation/human-robot interaction/multi-robot interaction with real-world deployment levels.",
+    "key_findings": [
+      "Comprehensive survey covering quadruped/biped/quadrotor locomotion",  
+      "Pick-and-place, contact-rich manipulation, in-hand manipulation",
+      "Five levels of real-world success from simulation to deployed systems"
+    ],
+    "ai_os_relevance": "RL competency taxonomy for our AI OS multi-agent coordination framework.",
+    "tags": ["RL_survey", "real_world_success", "locomotion_manipulation"]  
+  },
+  {
+    "id": "ROBO_RL_005", 
+    "title": "HANDO: Hierarchical Autonomous Navigation and Dexterous Omni-loco-manipulation (Huawei)",
+    "authors": ["Jingyuan Sun", "Chaoran Wang", "Mingyu Zhang", "Cui Miao", "Hongyu Ji", "Qingyi Si"],
+    "affiliation": "Shanghai Huawei Technologies",  
+    "arxiv": "2510.09221v1",
+    "year": 2025, 
+    "discipline": "CONTROL.loco_manipulation", 
+    "summary": "Two-layer framework for legged robots with manipulators: VLM-guided exploration + whole-body loco-manipulation policy.",
+    "key_findings": [
+      "Goal-conditioned autonomous exploration using VLM cross-scene reasoning",  
+      "Unified loco-manipulation policy fusing quadruped locomotion + arm control",
+      "Map-free navigation with zero-cost exploration"
+    ],
+    "ai_os_relevance": "Hierarchical RL architecture for our AI OS multi-layer agent system.",
+    "tags": ["HANDO", "loco_manipulation", "VLM_navigation", "huawei"]  
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "NEURAL_PREFETCH_001",
+    "title": "Learning Semantics, Not Addresses: Runtime Neural Prefetching for Far Memory (FarSight)",
+    "authors": ["Yutong Huang", "Zhiyuan Guo", "Yiying Zhang"],
+    "affiliation": "UC San Diego / GenseeAI Inc.",
+    "arxiv": "2506.00384v2",
+    "year": 2025,
+    "discipline": "OS_KERNELS.memory_management",
+    "summary": "First Linux-based far-memory system with DL-based prefetching. Decouples application semantics from runtime memory layout using a compact Retentive Network (3K parameters). Outperforms state-of-the-art by up to 3.6x.",
+    "key_findings": [
+      "Semantic abstraction: ordinal vocabulary resolved at runtime via lightweight mappings",
+      "Only 3K-parameter model - extremely efficient for kernel deployment",
+      "Retentive Network (attention-based) replaces LSTM - better long-term dependencies",
+      "Async inference + lookahead prediction = high accuracy with low latency"
+    ],
+    "ai_os_relevance": "Core inspiration: semantic abstraction for memory access patterns. 3K-param model fits in kernel space.",
+    "tags": ["far_memory", "Retentive_Network", "semantic_abstraction", "kernel_module"]
+  },
+  {
+    "id": "NEURAL_PREFETCH_002",
+    "title": "An Early Exploration of Deep-Learning-Driven Prefetching for Far Memory (Memix)",
+    "authors": ["Yutong Huang", "Zhiyuan Guo", "Yiying Zhang"],  
+    "affiliation": "UC San Diego / GenseeAI Inc.",
+    "arxiv": "2510.04360v1",
+    "year": 2025,
+    "discipline": "OS_KERNELS.memory_management", 
+    "summary": "DL-guided prefetching for far memory separating semantics (offline learnable) from runtime context (input-specific). Up to 42% outperformance.",
+    "key_findings": [
+      "Two-level abstraction: application semantics + runtime context",
+      "Online model inference in kernel space",
+      "Overlapping I/O with prefetch computation"
+    ],
+    "ai_os_relevance": "Two-level semantic/context abstraction directly applicable to AI OS memory management.",
+    "tags": ["far_memory", "two_level_abstraction", "online_inference"]
+  },
+  {
+    "id": "NEURAL_PREFETCH_003", 
+    "title": "Machine Learning-Guided Memory Optimization for DLRM Inference on Tiered Memory (RecMG)",
+    "authors": ["Jie Ren", "Bin Ma", "Shuangyan Yang", "Benjamin Francis", "Ehsan K. Ardestani", "Min Si", "Dong Li"],
+    "affiliation": "[Industry researchers]",
+    "arxiv": "2511.08568v1",
+    "year": 2025,
+    "discipline": "OS_KERNELS.memory_management",
+    "summary": "ML-guided vector caching and prefetching for DLRM embedding tables on tiered memory. Separate models for caching (classification) vs prefetching (seq2seq LSTM). Up to 43% inference time reduction.",
+    "key_findings": [
+      "DLRM = 80% of AI inference cycles in some data centers",
+      "Separate ML models: caching model (binary classification) + prefetch model (seq2seq LSTM)",
+      "Differentiable loss function for embedding-vector placement",
+      "2.2x fewer on-demand fetches vs temporal, 2.8x vs spatial, 1.5x vs ML prefetchers"
+    ],  
+    "ai_os_relevance": "Two-model approach (classification + seq prediction) mirrors our Neural-Memory design.",
+    "tags": ["DLRM", "tiered_memory", "embedding_vectors", "two_model_approach"]
+  },
+  {
+    "id": "NEURAL_PREFETCH_004",
+    "title": "Mitigating Catastrophic Forgetting in LSTM Networks for Memory Prefetching",
+    "authors": ["Ketaki Joshi", "Raghavendra Pradyumna Pothukuchi", "Andre Wibisono", "Abhishek Bhattacharjee"],
+    "affiliation": "Yale University",
+    "arxiv": "2305.17244v1", 
+    "year": 2023,
+    "discipline": "OS_KERNELS.memory_management",
+    "summary": "State separation (per-task or per-label LSTM memory) overcomes catastrophic forgetting without explicit regularization.",
+    "key_findings": [
+      "Separate LSTM memory for each task/label = implicit regularization",
+      "Simpler than weight regularization / hypernetworks / replay methods",
+      "Directly applicable to multi-application prefetching in AI OS"
+    ],
+    "ai_os_relevance": "State separation technique prevents RL scheduler from forgetting old patterns when learning new ones.",
+    "tags": ["LSTM", "catastrophic_forgetting", "state_separation", "continual_learning"]
+  },
+  {
+    "id": "NEURAL_PREFETCH_005",
+    "title": "A Case for Kolmogorov-Arnold Networks in Prefetching: KANBoost",  
+    "authors": ["Dhruv Kulkarni et al."],
+    "affiliation": "SVNIT Surat / George Mason University",
+    "arxiv": "2504.09074v1",
+    "year": 2025,  
+    "discipline": "OS_KERNELS.memory_management",
+    "summary": "KAN-based prefetcher with learnable activation functions. 18x lower inference latency vs state-of-the-art ML prefetchers.",
+    "key_findings": [
+      "Kolmogorov-Arnold Networks: decomposition into constituent variable functions",
+      "18x lower inference latency than existing ML prefetchers",
+      "2.5% IPC improvement over no-prefetching baseline"
+    ],
+    "ai_os_relevance": "KAN for ultra-low-latency kernel-space prediction.",
+    "tags": ["KAN", "Kolmogorov_Arnold", "low_latency", "learnable_activations"]
+  }
+]

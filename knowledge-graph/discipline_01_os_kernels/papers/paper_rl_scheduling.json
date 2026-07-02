@@ -1,0 +1,89 @@
+[
+  {
+    "id": "RL_SCHED_001",
+    "title": "Towards Agentic OS: An LLM Agent Framework for Linux Schedulers (SchedCP)",
+    "authors": ["Yusheng Zheng", "Yanpeng Hu", "Wei Zhang", "Andi Quinn"],
+    "affiliation": "UC Santa Cruz / ShanghaiTech / UConn",
+    "arxiv": "2509.01245v4",
+    "year": 2025,
+    "discipline": "OS_KERNELS.scheduling",
+    "summary": "LLM agent framework that autonomously optimizes Linux schedulers via eBPF/sched_ext. Two-stage: goal-inference + policy-synthesis. Multi-agent system decomposes optimization problem. Achieves 1.79x performance improvement and 13x cost reduction vs naive agentic approaches.",
+    "key_findings": [
+      "Semantic gap between kernel policies and application needs",
+      "Naive LLM scheduler generation: 33 min, $6, often degrades perf",
+      "Decoupled control plane: AI for 'what to optimize', system for 'how to observe'",
+      "MCP server interface with Workload Analysis Engine + Policy Repo + Execution Verifier"
+    ],
+    "ai_os_relevance": "High - validates LLM-driven scheduler optimization. Inspires our Orchestrator design.",
+    "code_url": "https://github.com/eunomia-bpf/schedcp",
+    "tags": ["LLM_agent", "eBPF", "sched_ext", "semantic_gap", "multi-agent"]
+  },
+  {
+    "id": "RL_SCHED_002", 
+    "title": "Decentralized Distributed Proximal Policy Optimization (DD-PPO) for HPC Scheduling",
+    "authors": ["Sgambati", "Vakanski", "Anderson"],
+    "affiliation": "Idaho National Laboratory / University of Idaho",
+    "arxiv": "2505.03946v1", 
+    "year": 2025,
+    "discipline": "OS_KERNELS.scheduling",
+    "summary": "DD-PPO for HPC job scheduling on multi-user systems with 11.5M real HPC job traces. Eliminates centralized parameter synchronization bottleneck.",
+    "key_findings": [
+      "Scalability: DD-PPO handles large-scale distributed training without sync every step",
+      "11.5M HPC job traces validation - unprecedented scale",
+      "Outperforms FCFS, SLURM, UNICEF on wait time and utilization"
+    ],
+    "ai_os_relevance": "DD-PPO algorithm can be adapted for distributed AI OS agent coordination.",
+    "tags": ["PPO", "HPC", "distributed_RL", "scalability"]
+  },
+  {
+    "id": "RL_SCHED_003",
+    "title": "A Kubernetes Custom Scheduler Based on RL for Compute-Intensive Pods (SDQN)",
+    "authors": ["Hanlin Zhou", "Huah Yong Chan", "Shun Yao Zhang"],
+    "affiliation": "Universiti Sains Malaysia / Xiamen Institute of Software Technology",  
+    "arxiv": "2601.13579v1",
+    "year": 2026,
+    "discipline": "OS_KERNELS.scheduling",
+    "summary": "DQN-based pod schedulers (SDQN/SDQN-n) for compute-intensive workloads in Kubernetes.",
+    "key_findings": [
+      "10% reduction in average CPU utilization per node vs default scheduler",
+      "20%+ with SDQN-n (consolidation strategy)",
+      "Greener data centers through fewer active nodes"
+    ],
+    "ai_os_relevance": "DQN for resource-constrained scheduling. Energy-aware optimization relevant to AI OS power management.",
+    "tags": ["DQN", "Kubernetes", "pod_scheduling", "energy_efficiency"]
+  },
+  {
+    "id": "RL_SCHED_004",
+    "title": "SPARS: Reinforcement Learning-Enabled Simulator for Power Management in HPC Job Scheduling",  
+    "authors": ["Muhammad Alfian Amrizal et al."],
+    "affiliation": "UGM / Ahmad Dahlan Univ / Tohoku Univ",
+    "arxiv": "2512.13268v2",
+    "year": 2025,
+    "discipline": "OS_KERNELS.scheduling",
+    "summary": "Discrete-event simulator integrating job scheduling and node power-state management with RL agents.",
+    "key_findings": [
+      "Lightweight event handling (vs Batsim IPC overhead)",
+      "RL agents dynamically decide when to power nodes on/off",
+      "Energy vs performance trade-off quantification"
+    ],
+    "ai_os_relevance": "Power-aware scheduling. RL for node state transitions.",
+    "tags": ["power_management", "HPC", "discrete_event_sim", "energy"]
+  },
+  {
+    "id": "RL_SCHED_005",
+    "title": "MARS: Multi-Scalable Actor-Critic Reinforcement Learning Scheduler",
+    "authors": ["Betis Baheri", "Qiang Guan"],  
+    "affiliation": "Kent State University",
+    "arxiv": "2005.01584v1",
+    "year": 2020,
+    "discipline": "OS_KERNELS.scheduling",
+    "summary": "Cost-aware multi-scalable RL scheduler serving as intermediate layer between HPC resource manager and user workflow.",
+    "key_findings": [
+      "5-60% better performance vs other approaches across workflows",
+      "Ensembles pre-generated models from user workflows",
+      "DNN model updates via reinforcement mechanism"
+    ],
+    "ai_os_relevance": "Actor-Critic for workflow-aware scheduling. Cost-aware optimization.",
+    "tags": ["actor_critic", "workflow_scheduling", "cost_aware"]
+  }
+]

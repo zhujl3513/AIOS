@@ -1,0 +1,94 @@
+[
+  {
+    "id": "GPU_LLM_001",
+    "title": "BitDecoding: Unlocking Tensor Cores for Long-Context LLMs with Low-Bit KV Cache",
+    "authors": ["Dayou Du", "Shijie Cao", "Jianyi Cheng", "Luo Mai", "Ting Cao", "Mao Yang"],
+    "affiliation": "Edinburgh / Microsoft Research / Tsinghua AIR",
+    "arxiv": "2503.18773v3",
+    "year": 2026,
+    "discipline": "COMP_ARCH.gpu_compute",  
+    "summary": "First inference system to decode low-bit KV caches via cooperative Tensor Core + CUDA core usage. Warp-level dequantization parallelism. Software-pipelined dequantization for mixed-precision execution.",
+    "key_findings": [
+      "7.5x decoding speedup over FP16 FlashDecoding-v2 (avg)",
+      "8.6x on Blackwell with NVFP4",  
+      "3x reduction in single-batch latency for LLaMA-3.1-8B with 128K context",
+      "Architecture-aware: Hopper warpgroup tensor + Blackwell MXFP4"
+    ],
+    "ai_os_relevance": "Low-bit KV cache decoding relevant to our kernel-space model inference engine.",
+    "code_url": "https://github.com/OpenBitSys/BitDecoding",
+    "tags": ["Tensor_Cores", "KV_cache_quantization", "low_batch_inference", "NVFP4"]
+  },
+  {  
+    "id": "GPU_LLM_002",
+    "title": "LMDeploy Accelerates Mixed-Precision LLM Inference with TurboMind",
+    "authors": ["Li Zhang et al."],
+    "affiliation": "Shanghai AI Lab / Shanghai Jiao Tong Univ",  
+    "arxiv": "2508.15601v2",
+    "year": 2026,
+    "discipline": "COMP_ARCH.gpu_compute",
+    "summary": "Hardware-aware mixed-precision pipelines: GEMM pipeline (offline packing + online acceleration) and attention pipeline (Q/K/V precision combinations).",
+    "key_findings": [
+      "Up to 61% lower serving latency (30% avg)",  
+      "Up to 156% higher throughput (58% avg)",
+      "KV memory loading pipeline for bandwidth saturation",
+      "Swizzling + rearrangement algorithms for warp alignment"
+    ],
+    "ai_os_relevance": "TurboMind attention kernel design directly applicable to AI OS inference engine.",
+    "code_url": "https://github.com/InternLM/lmdeploy",
+    "tags": ["mixed_precision", "attention_kernel", "swizzling", "KV_loading_pipeline"]
+  },
+  {
+    "id": "GPU_LLM_003",  
+    "title": "MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on LLMs",
+    "authors": ["Elias Frantar", "Roberto L. Castro", "Jiale Chen", "Torsten Hoefler", "Dan Alistarh"],
+    "affiliation": "ISTA Austria / ETH Zurich / Neural Magic",
+    "arxiv": "2408.11743v1", 
+    "year": 2024,
+    "discipline": "COMP_ARCH.gpu_compute",
+    "summary": "GPU kernels for batched quantized LLM inference supporting batch sizes up to 64-128 with near-maximum quantization speedup. Asynchronous memory access + custom scheduling.",
+    "key_findings": [
+      "Batch sizes 16-32: close-to-max quantization speedup",  
+      "Batch sizes 64-128: gradually decreasing but significant acceleration",
+      "Async memory access + complex task scheduling + pipelining",
+      "Extensible to NVIDIA 2:4 sparsity for additional speedup"
+    ],
+    "ai_os_relevance": "MARLIN kernel design patterns for our Rust GPU backend.",
+    "tags": ["batched_inference", "asynchronous_memory", "task_scheduling", "sparsity"]
+  },
+  {
+    "id": "GPU_LLM_004",
+    "title": "FlashFormer: Whole-Model Kernels for Efficient Low-Batch Inference",
+    "authors": ["Aniruddha Nrusimha", "William Brandon", "Mayank Mishra", "Yikang Shen", "Rameswar Panda", "Jonathan Ragan-Kelley", "Yoon Kim"],
+    "affiliation": "MIT / MIT-IBM Watson AI Lab",
+    "arxiv": "2505.22758v2",
+    "year": 2025,
+    "discipline": "COMP_ARCH.gpu_compute",  
+    "summary": "Fuses entire transformer forward pass into single kernel for low-batch inference (edge deployment, latency-sensitive apps). Memory overlapping across kernel barriers.",
+    "key_findings": [
+      "Single-kernel fusion of entire transformer (not just attention)",
+      "Memory overlapping across prior kernel barriers",  
+      "Lower kernel launch overhead vs multi-kernel approaches",
+      "Relevant for AI OS edge deployment scenarios"
+    ],
+    "ai_os_relevance": "Edge inference: single-kernel fusion reduces memory wall bottleneck.",
+    "tags": ["kernel_fusion", "low_batch_inference", "edge_deployment", "memory_overlapping"]
+  },
+  {
+    "id": "GPU_LLM_005",
+    "title": "Efficient Arbitrary Precision Acceleration for LLMs on GPU Tensor Cores (Bipolar-INT)",
+    "authors": ["Shaobo Ma", "Chao Fang", "Haikuo Shao", "Zhongfeng Wang"],  
+    "affiliation": "Nanjing Univ / Sun Yat-sen Univ",
+    "arxiv": "2409.17870v1",
+    "year": 2024,
+    "discipline": "COMP_ARCH.gpu_compute",
+    "summary": "Bipolar-INT data format for symmetric quantization + arbitrary precision matrix multiplication at bit level. Up to 13x matmul speedup vs CUTLASS.",
+    "key_findings": [
+      "Bipolar-INT eliminates redundant sign bits",  
+      "Bit-level decomposition/recovery of matrices",
+      "Data recovery-oriented memory management (shared memory optimization)",
+      "Up to 6.7x LLM inference acceleration"
+    ],
+    "ai_os_relevance": "Arbitrary precision support for flexible quantization in our model loader.",
+    "tags": ["bipolar_INT", "arbitrary_precision", "bit_level_decomposition", "shared_memory"]
+  }
+]
