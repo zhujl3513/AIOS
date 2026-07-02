@@ -28,6 +28,19 @@ logs/
 knowledge-graph/**/*.json
 !knowledge-graph/meta/taxonomy.json
 !knowledge-graph/schema.md
+# 保留 discipline 12-17 的论文批次 JSON (本任务生成的知识图谱数据, 需可溯源)
+!knowledge-graph/discipline_12_mathematics/papers/*.json
+!knowledge-graph/discipline_13_physics/papers/*.json
+!knowledge-graph/discipline_14_chemistry/papers/*.json
+!knowledge-graph/discipline_15_biology/papers/*.json
+!knowledge-graph/discipline_16_materials/papers/*.json
+!knowledge-graph/discipline_17_economics/papers/*.json
+# 保留 discipline 18-22 的论文批次 JSON (本任务生成的知识图谱数据, 需可溯源)
+!knowledge-graph/discipline_18_social_science/papers/*.json
+!knowledge-graph/discipline_19_humanities/papers/*.json
+!knowledge-graph/discipline_20_robotics/papers/*.json
+!knowledge-graph/discipline_21_quantum_computing/papers/*.json
+!knowledge-graph/discipline_22_interdisciplinary/papers/*.json
 
 # Temporary files
 tmp/
