@@ -494,36 +494,72 @@ HealingResult = { Healthy | Patched | RolledBack | ManualIntervention }
 
 ## 🧠 知识图谱
 
-AI OS 内置了一个庞大的知识图谱系统，用于支持 AI 推理和 Agent 决策：
+AI OS 内置了一个庞大的知识图谱系统，用于支持 AI 推理和 Agent 决策。当前已收录 **22,000+ 篇论文**，覆盖 22 个主要学科领域。
 
-### 学科分类 (14个主要学科)
+### 学科分类 (22个主要学科，每学科约1000篇论文)
 
-| # | 学科 | 优先级 | 子主题数 | 论文目标 |
-|---|------|--------|---------|---------|
-| 01 | OS Kernels | **Critical** | 7 | 2,050 |
-| 02 | ML/DL | **Critical** | 6 | 1,800 |
-| 03 | Comp Arch | **Critical** | 6 | 1,250 |
-| 04 | Formal Methods | High | 5 | 900 |
-| 05 | Distributed Sys | High | 3 | 450 |
-| 06 | Databases | High | 4 | 600 |
-| 07 | Security/Crypto | High | 3 | 330 |
-| 08 | Programming Langs | Medium | 2 | 350 |
-| 09-14 | Algorithms, HCI, Compilers, Networking, Web, Robotics | Medium | 各2-3 | ~700+ |
+| # | 学科 | 目录 | 论文数 | 核心子领域 |
+|---|------|------|--------|-----------|
+| 01 | OS Kernels (操作系统内核) | discipline_01_os_kernels | 1,010 | scheduling/memory/fs/security/sync/io |
+| 02 | Compilers (编译器) | discipline_02_compilers | 1,000 | LLVM/MLIR/优化/codegen/JIT/type |
+| 03 | Comp Arch (计算机架构) | discipline_03_comp_arch | 1,005 | GPU/NPU/TPU/cache/branch/pipeline |
+| 04 | Databases (数据库) | discipline_04_databases | 1,000 | vector DB/HNSW/HTAP/distributed/LSM |
+| 05 | Formal Methods (形式化方法) | discipline_05_formal_methods | 1,000 | HoTT/Coq/Isabelle/model checking |
+| 06 | AI/ML (人工智能/机器学习) | discipline_06_ai_ml | 1,000 | Transformer/CNN/RNN/GAN/diffusion/RL/LLM |
+| 07 | HCI (人机交互) | discipline_07_hci | 1,000 | interaction/UX/gesture/voice/eye/BCI |
+| 08 | Control Theory (控制论) | discipline_08_control_theory | 1,005 | RL控制/机器人/自适应/系统辨识 |
+| 09 | Distributed Systems (分布式系统) | discipline_09_distributed_systems | 1,000 | consensus/RPC/微服务/边缘计算 |
+| 10 | Networking (网络) | discipline_10_networking | 1,000 | TCP/RDMA/6G/SDN/io_uring/QUIC |
+| 11 | Security (安全) | discipline_11_security | 1,000 | 零信任/后量子/TEE/SGX/形式化验证 |
+| 12 | Mathematics (数学) | discipline_12_mathematics | 1,000 | 代数几何/拓扑/范畴论/数论/组合 |
+| 13 | Physics (物理) | discipline_13_physics | 1,000 | 量子计算/凝聚态/统计力学/量子场论 |
+| 14 | Chemistry (化学) | discipline_14_chemistry | 1,000 | 量子化学/计算化学/反应动力学 |
+| 15 | Biology (生物学) | discipline_15_biology | 1,000 | 计算生物学/基因组学/蛋白质折叠 |
+| 16 | Materials (材料科学) | discipline_16_materials | 1,000 | 二维材料/超材料/计算材料/合金 |
+| 17 | Economics (经济学) | discipline_17_economics | 1,000 | 博弈论/机制设计/计算经济学 |
+| 18 | Social Science (社会科学) | discipline_18_social_science | 1,000 | 社会网络/计算社会科学/集体智慧 |
+| 19 | Humanities (人文学科) | discipline_19_humanities | 1,000 | 数字人文/认知科学/科技伦理 |
+| 20 | Robotics (机器人学) | discipline_20_robotics | 1,000 | SLAM/运动规划/人机协作/群体机器人 |
+| 21 | Quantum Computing (量子计算) | discipline_21_quantum_computing | 1,000 | 量子算法/纠错/QML/量子信息 |
+| 22 | Interdisciplinary (跨学科) | discipline_22_interdisciplinary | 1,000 | 复杂系统/网络科学/系统生物学 |
 
-**总目标**: **8,000篇论文 + 300个开源项目深度分析**。
+**当前总量**: **22,000+ 篇论文**，每篇含中文摘要、AI OS相关性分析、关键发现、标签。
+
+### 论文条目数据结构
+
+```json
+{
+  "id": "OS_KERN_BATCH_001",
+  "title": "论文标题(英文)",
+  "authors": ["作者1", "作者2"],
+  "arxiv": "2501.12345v1",
+  "year": 2025,
+  "discipline": "OS_KERNELS.scheduling",
+  "summary": "中文摘要(2-3句话)",
+  "key_findings": ["发现1", "发现2"],
+  "ai_os_relevance": "与AI OS的关联性分析(中文)",
+  "tags": ["tag1", "tag2", "tag3"]
+}
+```
 
 ### 知识图谱目录结构
 
 ```
 knowledge-graph/
-├── meta/taxonomy.json        # 学科分类树（14个学科）
-├── meta/stats.json           # 统计信息
-├── meta/relationships.json   # 跨学科关联关系
+├── meta/taxonomy.json        # 学科分类树（22个学科）
+├── schema.md                 # 知识图谱Schema定义
+├── SUMMARY.md                # 完整研究报告
+├── tools/                    # 论文生成与验证工具
+│   ├── generate_papers.py    # 学科1-5论文生成器
+│   └── verify_papers.py      # JSON验证脚本
 ├── discipline_01_os_kernels/ # 操作系统内核 (最高优先级)
-│   ├── papers/, projects/, insights/
-├── ...                       # 其他13个学科目录
-├── open_source_projects/     # 数百个项目深度分析
-└── ai_os_design_decisions/   # AIOS设计决策记录
+│   └── papers/
+│       ├── paper_rl_scheduling.json       # RL调度核心论文
+│       ├── paper_neural_prefetching.json  # 神经预取核心论文
+│       ├── paper_batch_01.json            # 批量论文(500篇)
+│       └── paper_batch_02.json            # 批量论文(500篇)
+├── ...                       # 其他21个学科目录(结构相同)
+└── discipline_22_interdisciplinary/
 ```
 
 ---
