@@ -1,0 +1,29 @@
+[package]
+name = "aios-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "AI-first UI layer — multimodal input, intent-driven launcher, compositor"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# Core dependencies
+aios-agent-runtime = { path = "../agent-runtime" }
+
+# Immediate-mode GUI (Rust-native, no native deps)
+egui = "0.30"
+eframe = { version = "0.30", default-features = false, features = ["egl"] }
+wgpu = { workspace = true }
+
+# Input processing
+rodio = "0.19"  # Audio playback for voice interaction
+
+# Async
+tokio = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+
+# Logging
+log = { workspace = true }
+env_logger = { workspace = true }

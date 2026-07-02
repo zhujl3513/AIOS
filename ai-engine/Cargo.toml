@@ -1,0 +1,39 @@
+[package]
+name = "aios-ai-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Hybrid AI inference engine — Cloud API + Local models with automatic fallback"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# Core ML frameworks
+burn = { workspace = true, features = ["f32", "serde"] }
+candle = { workspace = true }
+ndarray = { workspace = true }
+half = { workspace = true }
+
+# Local model loading (GGUF via FFI to llama.cpp)
+libc = "0.2"
+
+# Cloud API clients
+reqwest = { workspace = true, features = ["json", "stream", "rustls-tls"] }
+serde = { workspace = true }
+serde_json = "1.0"
+
+# Async
+tokio = { workspace = true }
+
+# Logging
+log = { workspace = true }
+env_logger = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Vector search for memory/knowledge base
+moka = { workspace = true, features = ["future"] }
+
+# Embedding models (Rust native)
+tokenizers = "0.20"

@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = [
+    "kernel",
+    "ai-engine",
+    "agent-runtime",
+    "ui-layer",
+    "hal",
+    "apps/file-manager",
+    "apps/terminal",
+    "tools/aios-cli",
+]
+
+# Workspace-level dependencies
+[workspace.dependencies]
+# ML/AI frameworks
+burn = { version = "0.14" }
+candle = { version = "0.8", package = "candle-core" }
+ndarray = "0.16"
+half = "2.4"
+
+# Async runtime
+tokio = { version = "1.37", features = ["full"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Serialization (zero-copy for IPC)
+postcard = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+
+# HTTP client (Cloud API)
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Vector search (in-memory, for kernel-adjacent services)
+moka = { version = "0.12", features = ["sync"] }
+
+# GPU compute
+rustacuda = "0.1"  # CUDA bindings
+wgpu = "23"        # Vulkan/Metal/DX12 abstraction
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.79"

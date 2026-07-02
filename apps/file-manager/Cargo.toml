@@ -1,0 +1,20 @@
+[package]
+name = "aios-file-manager"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Semantic file manager with AI-powered search and organization"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+aios-agent-runtime = { path = "../../agent-runtime" }
+
+# File system operations
+walkdir = "2.5"
+
+# Async
+tokio = { workspace = true }
+
+# Logging
+log = { workspace = true }
+env_logger = { workspace = true }

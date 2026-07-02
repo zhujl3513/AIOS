@@ -1,0 +1,20 @@
+[package]
+name = "aios-browser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "AI browser assistant — web content understanding and automated interaction"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+aios-agent-runtime = { path = "../../agent-runtime" }
+aios-ai-engine = { path = "../../ai-engine" }
+
+# Web rendering (lightweight)
+tao = "0.31"
+
+# Async HTTP
+reqwest = { workspace = true, features = ["json"] }
+
+# HTML parsing
+scraper = "0.21"

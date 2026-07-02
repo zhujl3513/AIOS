@@ -1,0 +1,25 @@
+[package]
+name = "aios-hal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Hardware Abstraction Layer — CPU/GPU/NPU/Storage/Network for AI OS"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# GPU compute backends
+rustacuda = { workspace = true, optional = true }
+wgpu = { workspace = true }
+
+# NPU drivers (platform-specific)
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Media_Nlp",
+    "Devices_AutomaticDeployment",
+]}
+
+# Common async
+tokio = { workspace = true, optional = true }
+
+# Logging
+log = { workspace = true }

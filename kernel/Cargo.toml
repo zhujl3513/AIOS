@@ -1,0 +1,48 @@
+[package]
+name = "aios-kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Neurosymbolic microkernel for AI OS — Rust-native, zero-GC, memory-safe"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "aios_kernel"
+path = "src/main.rs"
+required-features = ["userland"]
+
+[lib]
+name = "aios_kernel_lib"
+path = "src/lib.rs"
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+# Core kernel
+spin = "0.9"            # Spinlocks for SMP
+buddy_system_allocator = "0.11"  # Physical memory allocator
+x86_64 = "0.15"         # x86_64 specific types/instructions
+
+# ML inference (kernel-adjacent, minimal)
+burn = { workspace = true, optional = true, features = ["f32"] }
+ndarray = { workspace = true, optional = true }
+
+# Serialization for IPC
+postcard = { workspace = true, features = ["use-std"] }
+serde = { workspace = true, optional = true }
+
+# Logging (early boot uses simple print)
+log = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+
+[features]
+default = []
+userland = ["burn", "ndarray", "serde"]
+aarch64 = []
+riscv = []
+debug = []
+
+[target.'cfg(target_arch = "x86_64")'.dependencies]
+volatile = "0.2"        # Memory-mapped I/O access
+uart_16550 = "0.2"      # Serial port for boot output
