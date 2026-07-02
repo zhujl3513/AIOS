@@ -1,10 +1,35 @@
 # AI OS — 神经符号操作系统架构设计文档
 
-> **版本:** v0.1-draft  
+> **版本:** v0.2 (Deep Research Enhanced)  
 > **日期:** 2026-07-03  
 > **定位:** 全球首款真正将 AI 嵌入系统内核层的神经符号操作系统（Neurosymbolic Operating System）
+> **配套深度研究:** [DEEP_RESEARCH.md](./DEEP_RESEARCH.md) — 48+篇论文/项目全景扫描
 
 ---
+
+## 零、领域全景速览（Deep Research Summary）
+
+### 0.1 AI Native OS 三大技术路线
+
+| 路线 | 核心理念 | 代表项目 |
+|------|---------|---------|
+| **AI for OS** — AI 优化传统 OS | RL/LLM agent 调优 Linux 调度器/内存/安全 | RATM, LumOS, SchedCP |
+| **OS for AI** — 为 AI 推理设计的裸金属 OS | Bare-metal Rust, GGUF native, minimal footprint | EMBODIOS, Anima OS + ProbeLogits |
+| **AI Native OS (本方案)** | NeuroSymbolic Kernel: AI+传统OS双向融合 | **AI OS** ✅ |
+
+### 0.2 关键发现（2025-2026最新研究）
+
+1. **ProbeLogits (Anima OS, arXiv:2604.11943)** — 裸金属 Rust OS, KV cache as process state, logit entropy governance。证明 bare-metal AI inference 可行性（80k LoC Rust）。
+2. **Governed MCP** — 内核驻留工具治理网关，6层管道拦截所有 tool call，F1=0.773。
+3. **AIOS (Rutgers, COLM 2025)** — Agent serving architecture, 5 种部署模式, 2.1x 加速。但运行在 Linux 之上（用户态）。
+4. **WSaiOS (openEuler 2026)** — Meta Kernel + Agent Runtime + Multi-Model Runtime，六元认知骨架。
+5. **EMBODIOS** — Boot time 47ms (vs NVIDIA Jetson 5min), kernel <50KB fits in L2 cache。
+6. **RATM/LumOS/SchedCP** — RL/LLM agent for Linux scheduler tuning, up to 70% latency reduction / 1.79x throughput。但均在用户态/eBPF。
+
+### 0.3 本方案的独特创新（10 个"无人做过"）
+
+详见 [DEEP_RESEARCH.md §4.2](./DEEP_RESEARCH.md#42-创新点总结不被任何人做过)  
+核心差异：**内核深度** (kernel-space AI modules, not userland shims)。
 
 ## 一、颠覆性创新点：AI 如何镶嵌在系统层面
 
