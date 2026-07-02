@@ -1,0 +1,35 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build output
+**/out/
+**/build/
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Generated knowledge graph data (large JSON files)
+knowledge-graph/**/*.json
+!knowledge-graph/meta/taxonomy.json
+!knowledge-graph/schema.md
+
+# Temporary files
+tmp/
+temp/
+*.tmp

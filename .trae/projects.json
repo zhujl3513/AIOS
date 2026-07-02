@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "AIOS",
+    "description": "AI Operating System - A Rust-based intelligent operating system with ML inference, agent runtime, and hardware abstraction layer",
+    "language": "Chinese"
+  },
+  "rules": [
+    "所有交流使用中文，代码注释优先使用英文",
+    "每次操作前记录详细日志，确保步骤可溯源",
+    "使用 Git 进行版本控制，及时 commit 和 push",
+    "项目开始前确认当前时间，确保信息最新",
+    "不删除任何代码文件，只修改不删除",
+    "遵循 Rust 社区最佳实践和项目现有代码风格"
+  ],
+  "git": {
+    "remoteGitHub": "https://github.com/zhujl3513/AIOS.git",
+    "remoteGitee": "https://gitee.com/junlin3513/AIOS.git",
+    "branch": "master"
+  },
+  "workflow": {
+    "commitMessageFormat": "type(scope): description",
+    "commitTypes": [
+      "feat: 新功能",
+      "fix: 修复bug",
+      "docs: 文档更新",
+      "style: 代码格式(不影响代码运行)",
+      "refactor: 重构代码",
+      "test: 测试相关",
+      "chore: 构建过程或辅助工具变动"
+    ]
+  }
+}

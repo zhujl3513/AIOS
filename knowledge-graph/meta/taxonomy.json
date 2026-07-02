@@ -1,0 +1,152 @@
+{
+  "name": "AI OS Knowledge Graph",
+  "version": "0.1",
+  "created": "2026-07-03",
+  "purpose": "Comprehensive knowledge base for building a Neurosymbolic AI Operating System",
+  
+  "disciplines": {
+    "OS_KERNELS": {
+      "name_cn": "操作系统内核",
+      "name_en": "Operating Systems Kernels",
+      "priority": "critical",
+      "subtopics": [
+        {"id": "scheduling", "papers_target": 500, "description": "Process scheduling: CFS, RL schedulers, priority-based, EDF"},
+        {"id": "memory_management", "papers_target": 500, "description": "Virtual memory, page replacement, prefetching, NUMA, far memory"},
+        {"id": "filesystems", "papers_target": 300, "description": "Btrfs, ext4, FUSE, vector FS, semantic search, CoW"},
+        {"id": "ipc", "papers_target": 200, "description": "Message passing, shared memory, capability-based IPC, seL4"},
+        {"id": "microkernel_vs_monolithic", "papers_target": 100, "description": "Kernel architecture comparison: L4, seL4, Redox, Fuchsia"},
+        {"id": "syscall_abstractions", "papers_target": 150, "description": "POSIX, eBPF, sched_ext, syscall design patterns"},
+        {"id": "power_management", "papers_target": 100, "description": "DVFS, C-states, P-states, energy-aware scheduling"}
+      ]
+    },
+
+    "ML_DL": {
+      "name_cn": "机器学习/深度学习",
+      "name_en": "Machine Learning and Deep Learning",
+      "priority": "critical",
+      "subtopics": [
+        {"id": "reinforcement_learning", "papers_target": 500, "description": "DQN, PPO, policy gradients, multi-agent RL"},
+        {"id": "transformers", "papers_target": 400, "description": "Attention mechanisms, scaling laws, efficient transformers"},
+        {"id": "llm_inference", "papers_target": 300, "description": "KV cache, speculative decoding, quantization, PagedAttention"},
+        {"id": "model_quantization", "papers_target": 250, "description": "INT4/INT8/Q4_K_M/GGUF, post-training quantization, AWQ"},
+        {"id": "neural_prefetching", "papers_target": 100, "description": "LSTM prefetchers, MemMAP, FarSight, attention-based prediction"},
+        {"id": "foundation_models", "papers_target": 200, "description": "GPT-4o, Llama, Qwen, Claude architectures and capabilities"}
+      ]
+    },
+
+    "COMP_ARCH": {
+      "name_cn": "计算机体系结构",
+      "name_en": "Computer Architecture",
+      "priority": "critical",
+      "subtopics": [
+        {"id": "cpu_microarchitecture", "papers_target": 300, "description": "Pipelining, out-of-order execution, branch prediction, SIMD"},
+        {"id": "gpu_compute", "papers_target": 300, "description": "CUDA cores, tensor cores, warp scheduling, memory hierarchy"},
+        {"id": "npu_acceleration", "papers_target": 150, "description": "TPU, Apple Neural Engine, Intel VPU, Qualcomm NPU"},
+        {"id": "memory_hierarchy", "papers_target": 250, "description": "L1/L2/L3 cache, DRAM, HBM, CXL, persistent memory"},
+        {"id": "interconnects", "papers_target": 100, "description": "PCIe, NVLink, CXL, NoC, RDMA"},
+        {"id": "bare_metal_programming", "papers_target": 100, "description": "no_std Rust, linker scripts, bootloaders, MMU setup"}
+      ]
+    },
+
+    "FORMAL_METHODS": {
+      "name_cn": "形式化方法与验证",
+      "name_en": "Formal Methods and Verification",
+      "priority": "high",
+      "subtopics": [
+        {"id": "hott", "papers_target": 200, "description": "Homotopy Type Theory, univalence, higher inductive types"},
+        {"id": "category_theory", "papers_target": 150, "description": "Functors, monads, tensor products for OS computation"},
+        {"id": "model_checking", "papers_target": 200, "description": "TLA+, Coq, Isabelle/HOL, Tamarin prover"},
+        {"id": "type_systems", "papers_target": 250, "description": "Dependent types, linear logic, refinement types"},
+        {"id": "proof_assistants", "papers_target": 100, "description": "seL4 proof, verified kernel, certified compilation"}
+      ]
+    },
+
+    "DISTRIBUTED_SYS": {
+      "name_cn": "分布式系统",
+      "name_en": "Distributed Systems",
+      "priority": "high",
+      "subtopics": [
+        {"id": "consensus", "papers_target": 200, "description": "Paxos, Raft, Byzantine fault tolerance"},
+        {"id": "replication", "papers_target": 150, "description": "State machine replication, CRDTs, eventual consistency"},
+        {"id": "rpc_frameworks", "papers_target": 100, "description": "gRPC, Thrift, Protocol Buffers, async RPC"}
+      ]
+    },
+
+    "DATABASES": {
+      "name_cn": "数据库系统",
+      "name_en": "Database Systems",
+      "priority": "high",
+      "subtopics": [
+        {"id": "indexing_structures", "papers_target": 200, "description": "B-trees, LSM-trees, hash indexes, range queries"},
+        {"id": "vector_databases", "papers_target": 150, "description": "FAISS, HNSW, IVF-PQ, approximate nearest neighbor"},
+        {"id": "caching_strategies", "papers_target": 100, "description": "LRU, LFU, ARC, segment tree cache"},
+        {"id": "in_memory_db", "papers_target": 100, "description": "Redis, Memcached, PMEM, DAX filesystem"}
+      ]
+    },
+
+    "SECURITY_CRYPTO": {
+      "name_cn": "安全与密码学",
+      "name_en": "Security and Cryptography",
+      "priority": "high",
+      "subtopics": [
+        {"id": "capability_security", "papers_target": 100, "description": "Capability-based access control, seL4 capabilities"},
+        {"id": "tcb_minimization", "papers_target": 80, "description": "Small TCB design, WASM sandboxing, microkernel isolation"},
+        {"id": "neural_security", "papers_target": 150, "description": "Neurosymbolic security, logit-based governance, anomaly detection"}
+      ]
+    },
+
+    "PROGRAMMING_LANGS": {
+      "name_cn": "编程语言理论",
+      "name_en": "Programming Languages Theory",
+      "priority": "medium",
+      "subtopics": [
+        {"id": "rust_ecosystem", "papers_target": 200, "description": "Ownership, borrow checker, lifetimes, zero-cost abstractions"},
+        {"id": "concurrency_models", "papers_target": 150, "description": "Actors, CSP, share-memory, linear types for concurrency"}
+      ]
+    },
+
+    "ALGORITHMS_DS": {
+      "name_cn": "算法与数据结构",
+      "name_en": "Algorithms and Data Structures",
+      "priority": "medium",
+      "subtopics": [
+        {"id": "graph_algorithms", "papers_target": 100, "description": "Shortest path, min-cut, flow networks"},
+        {"id": "streaming_algorithms", "papers_target": 80, "description": "Sketches, Bloom filters, Count-Min sketch"}
+      ]
+    },
+
+    "HCI_UX": {
+      "name_cn": "人机交互/UI设计",
+      "name_en": "Human-Computer Interaction and UX Design",
+      "priority": "medium",
+      "subtopics": [
+        {"id": "intent_driven_ui", "papers_target": 100, "description": "Intent-based interfaces, natural language commands, agentic UX"},
+        {"id": "multimodal_interaction", "papers_target": 80, "description": "Voice, gesture, gaze, multimodal fusion"}
+      ]
+    },
+
+    "COMPILERS": {
+      "name_cn": "编译器设计",
+      "name_en": "Compiler Design",
+      "priority": "medium",
+      "subtopics": [
+        {"id": "llvm_ir", "papers_target": 150, "description": "LLVM IR, passes, optimization pipelines"},
+        {"id": "jit_compilation", "papers_target": 80, "description": "HotSpot, GraalVM, MLIR, adaptive compilation"}
+      ]
+    },
+
+    "NETWORKING": {
+      "name_cn": "计算机网络",
+      "name_en": "Computer Networking",
+      "priority": "medium",
+      "subtopics": [
+        {"id": "tcp_ip_stack", "papers_target": 100, "description": "TCP congestion control, UDP, kernel networking"},
+        {"id": "kernel_bypass", "papers_target": 50, "description": "DPDK, io_uring, AF_XDP, zero-copy networking"}
+      ]
+    }
+  },
+
+  "total_papers_target": 8000,
+  "total_projects_target": 300,
+  "notes": "Target is progressive. Start with high-priority subtopics for AIOS core kernel. Expand to medium/low priority as project matures."
+}
