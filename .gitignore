@@ -35,6 +35,12 @@ knowledge-graph/**/*.json
 !knowledge-graph/discipline_09_distributed_systems/papers/*.json
 !knowledge-graph/discipline_10_networking/papers/*.json
 !knowledge-graph/discipline_11_security/papers/*.json
+# 保留 discipline 01-05 的论文批次 JSON (AI OS 核心学科知识图谱数据, 需可溯源)
+!knowledge-graph/discipline_01_os_kernels/papers/*.json
+!knowledge-graph/discipline_02_compilers/papers/*.json
+!knowledge-graph/discipline_03_comp_arch/papers/*.json
+!knowledge-graph/discipline_04_databases/papers/*.json
+!knowledge-graph/discipline_05_formal_methods/papers/*.json
 # 保留 discipline 12-17 的论文批次 JSON (本任务生成的知识图谱数据, 需可溯源)
 !knowledge-graph/discipline_12_mathematics/papers/*.json
 !knowledge-graph/discipline_13_physics/papers/*.json
